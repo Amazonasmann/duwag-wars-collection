@@ -1,0 +1,111 @@
+/* The guide uses the model browser's colours, portraits and faction crests. */
+.collection aside .tactics-link, .collection .profile-tactics a {
+  display: flex; align-items: center; gap: 6px; justify-content: space-between;
+  color: #efda9d; text-decoration: none; font-size: 14px; padding: 6px 0;
+}
+.collection aside .tactics-link {
+  font-weight: 600; background: #2a362f; border: 1px solid #59695b; border-radius: 4px;
+  margin: -6px 0 16px; padding: 9px 10px;
+}
+.collection .tactics-link::after, .collection .profile-tactics a::after { content: '→'; }
+.collection aside .tactics-link:hover, .collection .profile-tactics a:hover { background: #39483e; color: #fff; }
+.collection .profile-tactics h3 { margin-bottom: 6px !important; }
+
+#stage.field-guide {
+  --gold: #e4c683; --soft: #b7c5bc; --rule: #43544a;
+  width: 100%; height: 100vh; height: 100dvh; display: grid;
+  grid-template-columns: clamp(245px, 21vw, 310px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr); background: #1d2925; color: #f7f3e7;
+}
+.field-guide * { box-sizing: border-box; }
+.field-guide :is(aside,main,nav) { scrollbar-width: thin; scrollbar-color: #63726a transparent; }
+.field-guide :is(a,select):focus-visible { outline: 2px solid #e4c683; outline-offset: -2px; }
+.field-guide a { color: inherit; text-decoration: none; }
+.field-guide a:hover { color: #ffe2a4; }
+.field-guide :is(h1,h2,h3,h4,dl,dd,p,ol) { margin: 0; }
+.field-guide aside {
+  display: flex; flex-direction: column; padding: 26px clamp(16px, 1.8vw, 32px) 0;
+  background: #151e1c; border-right: 1px solid var(--rule); overflow: auto;
+}
+.field-guide .guide-back { font-size: 14px; color: var(--soft); }
+.field-guide h1 { font: 38px/1 Georgia, serif; margin: 20px 0; }
+.field-guide :where(h3,label,.guide-overline) {
+  display: block; font-size: 11px; font-weight: 700; line-height: 1.4;
+  text-transform: uppercase; letter-spacing: .14em; color: var(--gold);
+}
+.field-guide label { color: var(--soft); }
+.field-guide label + label { display: none; }
+.field-guide select {
+  margin-top: 6px; width: 100%; color: #f7f3e7; background: #26332e; border: 1px solid #657363;
+  border-radius: 4px; padding: 8px; font: 14px 'Segoe UI', sans-serif;
+}
+.field-guide nav { overflow: auto; margin: 12px -8px 0; padding: 0 6px 20px; }
+.field-guide nav h3 { margin: 16px 0 7px 8px; }
+.field-guide nav a {
+  display: flex; align-items: center; gap: 10px; padding: 6px 7px;
+  font-size: 14px; color: #dce5da; border-left: 2px solid transparent;
+}
+.field-guide nav a:hover { background: #26362e; }
+.field-guide nav a[aria-current] { background: #34443b; border-color: var(--gold); color: #fff3d4; }
+.field-guide nav span {
+  font: 500 15px/20px 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums;
+  color: #a7b3a5; width: 22px; text-align: center;
+}
+.field-guide .race-emblem { width: 22px; height: 22px; padding: 2px; }
+.field-guide main { overflow: auto; background: radial-gradient(ellipse at 68% 0, #35463c, transparent 70%); }
+.field-guide article { max-width: 1180px; margin: auto; padding: clamp(24px, 4vw, 72px); }
+.field-guide .guide-overline::before { content: 'Duwag Wars / '; }
+.field-guide h2 { font: clamp(42px, 5vw, 76px)/1.08 Georgia, serif; text-wrap: balance; margin: .25em 0; outline: none; }
+.field-guide .guide-summary { font: clamp(18px, 1.7vw, 24px)/1.45 Georgia, serif; color: #e4deca; text-wrap: balance; }
+.guide-content {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(282px, 36%); gap: clamp(28px, 4vw, 66px);
+  margin: 28px 0 36px; border-top: 1px solid #81928266; padding-top: 24px;
+}
+.guide-steps dt {
+  font: 600 18px/1.2 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums;
+  letter-spacing: .05em; text-transform: uppercase; color: var(--gold);
+}
+.guide-steps dt:nth-of-type(3) { color: #b6e2ae; }
+.guide-steps dt:nth-of-type(4) { color: #f2b89e; }
+.guide-steps dd, .guide-replay p { font-size: 16px; line-height: 1.55; color: #d9e2d9; margin-top: 6px; max-width: 65ch; }
+.guide-steps dd + dt { margin-top: 22px; }
+.guide-units { align-self: start; border-left: 1px solid var(--rule); padding-left: clamp(16px, 2.2vw, 34px); }
+.guide-units > div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.guide-units h4 { width: 100%; display: flex; align-items: center; gap: 7px; color: #dce3d6; font-size: 14px; font-weight: 600; }
+.guide-units a {
+  flex: 1 1 42%; display: flex; align-items: center; gap: 6px; padding: 5px;
+  font-size: 13px; background: #15211d99; border-radius: 4px; border: 1px solid #74837359;
+}
+.guide-units a:hover { background: #36493f; border-color: var(--gold); }
+.guide-units .site-icon { flex: none; width: 38px; height: 38px; margin: 0; }
+.guide-replay { padding: clamp(16px, 2.2vw, 32px); background: #131d1a; border-radius: 6px; }
+.guide-replay p { max-width: 85ch; font-size: 15px; }
+.guide-replay h4 { margin: 20px 0 12px; font: 21px/1.35 Georgia, serif; }
+.guide-frame { display: block; margin: 0 0 18px; text-decoration: none; }
+.guide-frame img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.guide-frame span { display: block; padding: 6px 0; text-align: right; font-size: 13px; color: var(--gold); }
+.guide-replay ol { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; gap: 22px; padding: 0; }
+.guide-replay li { color: var(--soft); font-size: 14px; line-height: 1.45; border-top: 1px solid var(--rule); padding-top: 8px; }
+.guide-replay li b { display: flex; justify-content: space-between; font: 600 16px 'Barlow Condensed', sans-serif;
+  text-transform: uppercase; letter-spacing: .08em; color: var(--gold); }
+.guide-replay li time { color: var(--soft); }
+.guide-replay li strong { display: block; color: #f7f3e7; margin: 4px 0; font-size: 16px; }
+@media (max-width: 1030px) {
+  .guide-content { grid-template-columns: 1fr; }
+  .guide-units { border: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(255px,100%),1fr)); gap: 0 20px; }
+  .guide-units h3 { grid-column: 1 / -1; }
+  .guide-replay ol { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 760px), (max-height: 430px) {
+  #stage.field-guide { display: flex; flex-direction: column; }
+  .field-guide aside { flex: none; padding: 14px 18px; border: none; border-bottom: 1px solid var(--rule); }
+  .field-guide .guide-back { position: absolute; right: 18px; top: 21px; }
+  .field-guide h1 { margin: 0 0 12px; font-size: 26px; }
+  .field-guide nav { display: none; }
+  .field-guide .guide-overline::before { content: none; }
+  .guide-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 12px; }
+  .field-guide label + label { display: block; }
+  .field-guide select { padding: 7px 3px; font-size: 13px; }
+  .field-guide article { padding: 22px 18px; }
+  .guide-content { margin: 18px 0 24px; padding-top: 18px; }
+}
