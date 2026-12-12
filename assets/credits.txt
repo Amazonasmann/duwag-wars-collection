@@ -1,0 +1,6 @@
+sunrise.hdr and studio.hdr are derived from Greg Zaal’s CC0 environment photographs as distributed with Blender. The brightest pixels were limited for use alongside a shadow-casting key light.
+
+Source panoramas and distribution credits:
+https://polyhaven.com/a/spruit_sunrise
+https://github.com/blender/blender/blob/main/release/datafiles/studiolights/world/license.txt
+https://creativecommons.org/publicdomain/zero/1.0/
