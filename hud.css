@@ -170,6 +170,29 @@ html, body { margin: 0; background: #101515; overflow: hidden; }
 .thinking-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--state); }
 .card-economy { display: flex; align-items: center; gap: 14px; height: 30px; flex: none; margin-top: 6px; }
 .commander-card .wallet { display: flex; align-items: baseline; gap: 6px; flex: none; font-variant-numeric: tabular-nums; }
+.wallet .crystals, .state-crystals { display: inline-flex; align-items: center; flex: none; gap: 4px;
+  color: #76eaff; font: 700 17px/1 var(--font); font-variant-numeric: tabular-nums; }
+.wallet .crystals { margin-left: 5px; font-size: 21px; }
+.wallet .crystals::before, .state-crystals::before { content: ''; width: .71em; height: 1.07em;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 24'%3E%3Cpath fill='%230e739c' stroke='%2370f6ff' stroke-width='1.2' d='M9 1 17 7V19L9 23 1 19V7Z'/%3E%3Cpath fill='%2304c4e6' d='M1 7 9 10V23L1 19Z'/%3E%3Cpath fill='%23aaffff' d='M1 7 9 1V10Z'/%3E%3Cpath fill='%2340e6ff' d='M9 1 17 7 9 10Z'/%3E%3Cpath fill='%23015578' d='M9 10 17 7 9 23Z'/%3E%3Cpath fill='%23cfffff' d='M1 7 5 9 1 19Z'/%3E%3Cpath fill='%2339deeb' d='M9 23 17 15V19Z'/%3E%3Cpath fill='none' stroke='white' stroke-width='.9' d='M1 7 9 10 17 7 M9 1V22'/%3E%3C/svg%3E");
+  transform: rotate(9deg); filter: drop-shadow(0 0 2px #14d7fa70); }
+.wallet .workers { color: #b6d6e8; font: 600 14px/1 var(--font); }
+.card-economy:has(.crystals:not([hidden])) { gap: 7px; }
+.card-economy:has(.crystals:not([hidden])) .research-badges { max-width: 116px; flex-wrap: wrap; justify-content: flex-end; gap: 4px; padding-right: 5px; }
+.card-economy:has(.crystals:not([hidden])) .research-panel:has(.research-now:not([hidden])) {
+  gap: 5px;
+  .research-now { display: grid; grid-template-columns: minmax(0,1fr); flex: 1; text-align: right; gap: 2px; }
+  .research-now strong { min-width: 0; }
+  .research-badge { width: 23px; height: 23px; }
+}
+.card-economy:has(.crystals:not([hidden])):has(.research-badge:nth-child(4 of :not([hidden]))) {
+  .wallet { gap: 4px; }
+  .gold { font-size: 22px; }
+  .research-badges { max-width: 83px; gap: 3px 6px; padding-right: 6px; }
+  .research-panel .research-badge { width: 15px; height: 15px; border-radius: 3px; }
+  .research-badge b { bottom: 0; right: -5px; font-size: 9px; min-width: 7px; padding: 0 1px; }
+  .research-progress { bottom: -3px; left: 0; right: 3px; height: 2px; }
+}
 .commander-card .wallet .coin { align-self: center; }
 .gold { color: var(--money); font: 700 25px/1 var(--font); }
 .income { color: var(--ink-2); font: 600 15px/1 var(--font); }
