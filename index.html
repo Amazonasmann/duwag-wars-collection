@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore the four factions of Duwag Wars. Rotate 3D models, compare units and discover how commanders choose their tactics.">
+  <meta name="description" content="Explore the four factions of Duwag Wars, compare 3D models and build two armies to face off in the Battle Simulator.">
   <title>Duwag Wars Collection</title>
   <link rel="icon" href="assets/portraits/switchguard.png">
-  <link rel="stylesheet" href="hud.css?v=3abaed0d1b43">
-  <link rel="stylesheet" href="collection-tactics.css?v=3abaed0d1b43">
+  <link rel="stylesheet" href="hud.css?v=0906b7a25598">
+  <link rel="stylesheet" href="collection-tactics.css?v=0906b7a25598">
+  <link rel="stylesheet" href="battle.css?v=0906b7a25598">
   <style>
     #stage.collection { height: 100dvh; }
     .collection h1 { margin-top: 0; text-wrap: balance; }
@@ -22,8 +23,14 @@
   <script type="module">
     const status = document.getElementById('loading');
     try {
-      const { showCollection } = await import('./collection.js?v=3abaed0d1b43');
-      await showCollection(document.getElementById('stage'), document.getElementById('c'), 60, false, true);
+      const stage = document.getElementById('stage');
+      if (new URLSearchParams(location.search).has('battle')) {
+        const { showBattle } = await import('./battle.js?v=0906b7a25598');
+        showBattle(stage);
+      } else {
+        const { showCollection } = await import('./collection.js?v=0906b7a25598');
+        await showCollection(stage, document.getElementById('c'), 60, false, true);
+      }
       status.remove();
     } catch (error) {
       console.error(error);

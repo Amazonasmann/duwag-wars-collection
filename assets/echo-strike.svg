@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="crystal" x2=".7" y2="1">
+      <stop stop-color="#efdeff"/><stop offset=".48" stop-color="#a679ff"/><stop offset="1" stop-color="#482497"/>
+    </linearGradient>
+  </defs>
+  <path d="M19 6L34 30L20 56L5 31Z" stroke="#78ebff" stroke-width="3" fill="#4585c0" fill-opacity=".72"/>
+  <path d="M19 9V53L8 31Z" fill="#a2f5ff"/>
+  <path d="M39 3L58 32L39 61L20 32Z" fill="url(#crystal)" stroke="#f4dcff" stroke-width="2.5"/>
+  <path d="M39 6V58L54 32Z" fill="#572cad"/>
+  <path d="M20 32L39 22L58 32L39 42Z" fill="#251b50" stroke="#fbd284" stroke-width="2"/>
+  <circle cx="39" cy="32" r="6" fill="#87f6ff"/>
+</svg>
