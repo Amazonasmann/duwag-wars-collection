@@ -160,6 +160,7 @@
 .play-controls time { font-variant-numeric:tabular-nums; min-width:115px; text-align:center; }
 .play-controls .toggle { color:var(--gold); font:bold 22px var(--display); width:36px; height:42px; }
 .play-controls select { padding:8px; }
+.play-controls .model-quality { display:flex; gap:8px; align-items:center; font-size:13px; }
 @media (max-width:620px) {
   .arena .scoreboard, .arena .scoreboard div { gap:6px; padding:6px 3px; justify-content:center; font-size:17px; }
   .arena .scoreboard b { font-size:21px; }

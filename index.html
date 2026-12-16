@@ -6,9 +6,9 @@
   <meta name="description" content="Explore the four factions of Duwag Wars, compare 3D models and build two armies to face off in the Battle Simulator.">
   <title>Duwag Wars Collection</title>
   <link rel="icon" href="assets/portraits/switchguard.png">
-  <link rel="stylesheet" href="hud.css?v=49f3848bf0f9">
-  <link rel="stylesheet" href="collection-tactics.css?v=49f3848bf0f9">
-  <link rel="stylesheet" href="battle.css?v=49f3848bf0f9">
+  <link rel="stylesheet" href="hud.css?v=dc2271669596">
+  <link rel="stylesheet" href="collection-tactics.css?v=dc2271669596">
+  <link rel="stylesheet" href="battle.css?v=dc2271669596">
   <style>
     #stage.collection { height: 100dvh; }
     .collection h1 { margin-top: 0; text-wrap: balance; }
@@ -25,10 +25,10 @@
     try {
       const stage = document.getElementById('stage');
       if (new URLSearchParams(location.search).has('battle')) {
-        const { showBattle } = await import('./battle.js?v=49f3848bf0f9');
+        const { showBattle } = await import('./battle.js?v=dc2271669596');
         showBattle(stage);
       } else {
-        const { showCollection } = await import('./collection.js?v=49f3848bf0f9');
+        const { showCollection } = await import('./collection.js?v=dc2271669596');
         await showCollection(stage, document.getElementById('c'), 60, false, true);
       }
       status.remove();

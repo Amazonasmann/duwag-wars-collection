@@ -375,7 +375,7 @@
 .duel-choices button[aria-pressed=true],.duel-choices button:hover { color:#ffedc8; background:#463e2b; border-color:var(--gold); }
 .duel-choices button:focus-visible { outline:2px solid var(--win); outline-offset:2px; }
 .duel-figure figcaption { min-height:5.2em; }
-.duel-signal { margin:18px auto; justify-content:center; }
+.duel-signal { margin:18px auto; justify-content:center; text-wrap:balance; }
 .duel-sources { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
 .duel-sources div { background:#24362f; border-top:2px solid #74bfa6; padding:14px; }
 .duel-sources div:first-child { border-color:var(--gold); }
