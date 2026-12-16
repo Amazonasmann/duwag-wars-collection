@@ -349,7 +349,15 @@
 .recall-case-head time { color:var(--gold); font:600 19px 'Barlow Condensed',sans-serif; }
 .recall-units { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; margin:14px 0 18px; }
 .recall-units > div { position:relative; display:grid; justify-items:center; background:#243c40; padding:6px 0; border-top:2px solid #78bbb9; }
-.recall-units > div:nth-child(n+3) { background:#363e26; border-color:#a6c078; }
+.recall-units > .enemy { background:#363e26; border-color:#a6c078; }
+.recall-pair { margin:16px 0 12px; }
+.recall-case-grid > div { container-type:inline-size; }
+.recall-units.six { grid-template-columns:repeat(6,minmax(0,1fr)); }
+.recall-units.six .site-icon { width:min(14cqw,65px); height:min(14cqw,65px); }
+.recall-units.six small { font-size:13px; }
+@container (max-width:415px) {
+  .recall-units.six { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
 .recall-units .site-icon { width:clamp(42px,4.6vw,65px); height:clamp(42px,4.6vw,65px); }
 .recall-units b { position:absolute; top:4px; right:4px; font-size:14px; padding:1px 5px; background:#101a18e6; border-radius:4px; }
 .recall-units small { color:#eef3ed; text-transform:capitalize; }
