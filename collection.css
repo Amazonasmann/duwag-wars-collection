@@ -1,0 +1,176 @@
+/* Model collection im Stil der Replay-Bibliothek: Kopfzeile, Auswahl links, Studio in der Mitte, Profil rechts.
+   Ohne Kopfzeile und Auswahl nimmt der Recorder nur Studio und Modellnamen auf (render/collection.ts). */
+#stage.collection { --sidebar: clamp(240px, 20vw, 310px); --profile: 0px; --gold: #f1d58a; --dim: #b3c0b8; --line: #f1d58a26;
+  --panel: #0b1315; --font: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  width: 100vw; height: 100vh; height: 100dvh; display: flex; flex-direction: column;
+  background: #0a1012; color: #f7f3e6; font: 500 17px/1.3 var(--font); color-scheme: dark; }
+.collection-body { position: relative; flex: 1; min-height: 0; }
+.collection #c { left: var(--sidebar); width: calc(100% - var(--sidebar) - var(--profile)); display: block; touch-action: none; }
+.collection #hud { display: none; }
+.collection [hidden] { display: none !important; }
+.collection-ui { position: absolute; inset: 0; display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr) var(--profile);
+  grid-template-rows: 100%; pointer-events: none; }
+.collection-ui :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.collection-ui button { font: inherit; color: inherit; }
+
+/* ---- Auswahl ---- */
+.collection aside { pointer-events: auto; display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow-y: auto;
+  padding: 16px 14px 0; background: var(--panel); border-right: 1px solid var(--line);
+  scrollbar-width: thin; scrollbar-color: #50655b transparent; }
+.collection .back-to-match { align-self: flex-start; color: #d7dace; text-decoration: none; font-size: 17px; font-weight: 600; }
+.collection .back-to-match:hover { color: #ffe4a0; }
+.browser-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 7px;
+  color: var(--gold); font-size: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.browser-label b { color: #f7f3e6; font-size: 17px; font-weight: 600; letter-spacing: .04em; text-transform: none; white-space: nowrap; }
+.faction-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.commander-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.browser-tile { --tile: var(--gold); position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0;
+  padding: 8px 2px 6px; cursor: pointer; border: 1px solid #ffffff1c; border-radius: 9px; background: #0f1a1c;
+  transition: border-color .15s, box-shadow .15s, background-color .15s; }
+.browser-tile input { position: absolute; opacity: 0; pointer-events: none; }
+.browser-tile:hover { border-color: color-mix(in srgb, var(--tile) 60%, transparent); }
+.browser-tile:has(input:checked) { border-color: var(--tile); background: color-mix(in srgb, var(--tile) 15%, #0f1a1c);
+  box-shadow: 0 0 0 1px var(--tile), 0 0 16px color-mix(in srgb, var(--tile) 38%, transparent); }
+.browser-tile:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
+.browser-tile .tile-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: #cfd4c8; font-size: 15px; font-weight: 600; line-height: 1.1; }
+.browser-tile:has(input:checked) .tile-name { color: #fff; }
+.faction-tiles .race-emblem { width: 40px; height: 40px; padding: 5px; }
+.faction-tiles .browser-tile:not(:has(input:checked)) .race-emblem { filter: saturate(.55) brightness(.8); }
+.commander-tiles .browser-tile { flex-direction: row; gap: 8px; min-height: 46px; padding: 6px 9px; }
+.commander-tiles .tile-art { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #f7f3e6c0; box-shadow: 0 0 8px #000a; }
+.commander-tiles .tile-name { font-size: 16px; line-height: 1.02; text-align: left; white-space: normal; }
+
+.collection aside nav { flex: 1; min-height: 120px; overflow-y: auto; margin: 0 -14px; padding: 2px 0 18px; border-top: 1px solid #ffffff12;
+  scrollbar-width: thin; scrollbar-color: #50655b transparent; }
+.collection aside nav h3 { margin: 14px 14px 5px; color: var(--gold); font-size: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.collection aside nav button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 14px; border: 0; background: transparent;
+  color: #d3d9cd; cursor: pointer; font-size: 18px; font-weight: 600; line-height: 1.1; text-align: left; }
+.collection aside nav button:has(.site-icon) { padding: 4px 14px; }
+.collection aside nav .site-icon { flex: none; width: 34px; height: 34px; border-radius: 6px; }
+.collection aside nav button:hover { background: #ffffff08; color: #fff; }
+.collection aside nav button[aria-pressed=true] { color: #fff5dd; background: linear-gradient(90deg, #f1d58a26, #f1d58a0a); box-shadow: inset 4px 0 var(--gold); }
+.collection aside nav button:focus-visible { outline-offset: -2px; }
+@media (max-height: 560px) {
+  .collection aside nav { flex: none; overflow: visible; }
+}
+
+/* ---- Studio ---- */
+.collection .exhibit { display: flex; flex-direction: column; justify-content: space-between; min-width: 0;
+  padding: clamp(16px, 2.6vw, 40px); text-shadow: 0 1px 6px #10171599; }
+.collection .exhibit header p { display: flex; align-items: center; gap: 9px; margin: 0 0 6px; color: var(--gold);
+  font-size: 15px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
+.collection .exhibit header p::before { content: ''; flex: none; width: .9em; height: .9em; border: 1px solid #f7f3e6b0; border-radius: 50%;
+  background-color: var(--commander-color); }
+.collection .exhibit h1 { margin: 0; color: #f7f3e6; font: 700 clamp(40px, 5vw, 78px)/.92 var(--font); letter-spacing: .01em;
+  text-transform: uppercase; text-shadow: 0 4px 22px #000a, 0 2px 0 #0006; }
+.collection .exhibit footer { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.collection .poses { display: flex; flex-wrap: wrap; gap: 3px; padding: 4px; pointer-events: auto; text-shadow: none;
+  border: 1px solid #f1d58a38; border-radius: 10px; background: #0a1012d9; backdrop-filter: blur(6px); box-shadow: 0 8px 24px #0007; }
+.collection .poses button { padding: 6px 12px; border: 0; border-radius: 7px; background: transparent; color: #d7dace; cursor: pointer;
+  font-size: 17px; font-weight: 600; line-height: 1.1; letter-spacing: .03em; }
+.collection .poses button:hover { background: #ffffff10; color: #fff; }
+.collection .poses button[aria-pressed=true] { color: #1b1406; background: linear-gradient(#ffe7a6, #d9a948); box-shadow: 0 2px 0 #8a6420; }
+.collection .references { display: flex; flex-wrap: wrap; gap: 6px; }
+.collection .reference-sheet { pointer-events: auto; padding: 5px 10px; border: 1px solid #f1d58a44; border-radius: 7px;
+  background: #0a1012cc; color: #f1e7c8; font-size: 15px; font-weight: 600; letter-spacing: .03em; text-decoration: none; text-shadow: none; }
+.collection .reference-sheet:hover { border-color: var(--gold); color: #fff8e6; }
+.collection .exhibit-hint { color: #e1e4dc; font-size: 15px; letter-spacing: .04em; }
+.collection.light-studio .exhibit { text-shadow: none; }
+.collection.light-studio .exhibit h1 { color: #241b14; text-shadow: 0 2px 16px #fff8; }
+.collection.light-studio .exhibit header p { color: #6d4e10; }
+.collection.light-studio .exhibit header p::before { border-color: #382a20; }
+.collection.light-studio .exhibit-hint { color: #382a20; }
+
+/* ---- Einheitenprofil ---- */
+.collection .profile-toggle { position: absolute; top: 14px; right: 16px; z-index: 2; pointer-events: auto; padding: 7px 14px; cursor: pointer;
+  border: 1px solid #d5dac22d; border-radius: 8px; background: #0a1012e6; color: #f7f3e6; font-size: 17px; font-weight: 600; }
+.collection .profile-toggle:hover { border-color: var(--gold); background: #142022; }
+.collection .profile-toggle::before { content: '‹'; margin-right: 7px; color: var(--gold); }
+.collection .profile-toggle[aria-expanded=true]::before { content: '×'; }
+#unit-profile { grid-column: 3; pointer-events: auto; overflow-y: auto; padding: 0 clamp(18px, 1.6vw, 28px) 24px;
+  background: var(--panel); border-left: 1px solid var(--line); color: #d3d9cd; font-size: 17px; line-height: 1.35;
+  scrollbar-width: thin; scrollbar-color: #50655b transparent; }
+#unit-profile::before { content: 'Unit profile'; position: sticky; top: 0; z-index: 1; display: block; padding: 20px 0 12px; background: var(--panel);
+  color: var(--gold); font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: .24em; text-transform: uppercase; }
+#unit-profile h3 { margin: 0; color: var(--gold); font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: .18em; text-transform: uppercase; }
+#unit-profile p { margin: 8px 0 0; }
+#unit-profile section { margin-top: 18px; padding-top: 16px; border-top: 1px solid #ffffff14; }
+#unit-profile button { cursor: pointer; }
+.profile-heading, .profile-trait { display: flex; align-items: center; gap: 12px; }
+.profile-heading .site-icon { flex: none; width: 60px; height: 60px; border-radius: 8px; }
+.profile-heading strong { display: block; margin-top: 3px; color: #fff5dd; font-size: 32px; font-weight: 700; line-height: 1; text-transform: uppercase; }
+.profile-trait .race-emblem { order: -1; align-self: flex-start; }
+#unit-profile .profile-trait p { margin-top: 4px; }
+.profile-highlights { display: grid; grid-template-columns: repeat(3, 1fr); margin: 12px 0; padding: 11px 0; text-align: center;
+  border: 1px solid #ffffff14; border-radius: 8px; background: #101a1c; }
+.profile-highlights div + div { border-left: 1px solid #ffffff14; }
+.profile-highlights dt { color: var(--dim); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.profile-highlights dd { margin: 3px 0 0; color: #f8f2e3; font-size: 28px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.profile-highlights div:first-child dd { color: #a7df9d; }
+.profile-highlights div:nth-child(2) dd { color: #ffda93; }
+.profile-ranks { width: 100%; margin-top: 12px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.profile-ranks th, .profile-ranks td { padding: 5px 2px; text-align: right; }
+.profile-ranks th:first-child { text-align: left; }
+.profile-ranks thead { color: var(--dim); font-size: 15px; }
+.profile-ranks tbody tr { border-top: 1px solid #ffffff1a; color: #ffc678; }
+.profile-ranks tbody tr:last-child { color: #8ddaff; }
+.profile-ranks .research-icon { position: static; display: inline-block; width: 20px; height: 20px; margin-right: 6px; vertical-align: middle; }
+.profile-values { margin: 9px 0 0; }
+.profile-values div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
+.profile-values dt { color: var(--dim); }
+.profile-values dd { margin: 0; color: #f5f2e9; font-weight: 600; font-variant-numeric: tabular-nums; }
+.profile-works button { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 12px; padding: 9px 12px;
+  border: 1px solid #d5dac22d; border-radius: 8px; background: #0f1a1c; color: #f1e7c8; font-size: 17px; font-weight: 600; }
+.profile-works button:hover { border-color: var(--gold); color: #fff8e6; }
+.profile-works button::after { content: '→'; margin-left: auto; color: var(--gold); }
+.profile-works .site-icon { width: 34px; height: 34px; margin: 0; border-radius: 6px; }
+.collection .profile-tactics h3 { margin-bottom: 6px !important; }
+.collection .profile-tactics a { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 0;
+  color: #efda9d; font-weight: 600; text-decoration: none; }
+.collection .profile-tactics a::after { content: '→'; }
+.collection .profile-tactics a:hover { color: #fff; }
+/* Schadensklassen: Atlas und Grundform in collection-tactics.css, hier die Farben der Collection. */
+.collection .profile-classes { border-color: #ffffff1c; background: #101a1c; }
+.collection .profile-classes small { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.collection .profile-classes strong { background: #f1d58a1f; color: var(--gold); font-size: 15px; letter-spacing: .04em; }
+.collection .profile-classes:hover, .collection .profile-classes:focus-visible { border-color: var(--gold); }
+
+@media (min-width: 901px) {
+  #stage.collection.profile-open { --profile: clamp(310px, 24vw, 380px); }
+}
+@media (max-width: 1150px) {
+  .collection:not(.recording) .exhibit { padding: 18px; }
+  .collection .poses button { padding: 6px 9px; }
+}
+@media (max-width: 900px) {
+  #unit-profile { position: absolute; grid-column: auto; inset: 0 0 0 auto; width: min(350px, 100%); box-shadow: -8px 0 32px #0008; }
+  .collection .profile-toggle { top: 12px; right: 12px; }
+  .collection-ui:has(.profile-toggle:not([hidden])) .exhibit header { padding-top: 40px; }
+}
+@media (max-width: 650px) {
+  #stage.collection { --sidebar: 150px; }
+  .collection aside { gap: 10px; padding: 12px 8px 0; }
+  .browser-label { flex-wrap: wrap; font-size: 12px; letter-spacing: .14em; margin-bottom: 5px; }
+  .browser-label b { display: none; }
+  .faction-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .faction-tiles .race-emblem { width: 32px; height: 32px; padding: 4px; }
+  .commander-tiles { grid-template-columns: 1fr; gap: 4px; }
+  .commander-tiles .browser-tile { padding: 6px 7px; gap: 6px; }
+  .commander-tiles .tile-name { font-size: 15px; }
+  .collection aside nav { margin: 0 -8px; }
+  .collection aside nav h3 { margin: 12px 8px 4px; font-size: 12px; letter-spacing: .14em; }
+  .collection aside nav button { gap: 6px; padding: 6px 8px; font-size: 15px; }
+  .collection aside nav button:has(.site-icon) { padding: 3px 8px; }
+  .collection aside nav .site-icon { width: 26px; height: 26px; }
+  .collection:not(.recording) .exhibit { padding: 14px 10px; }
+  .collection .exhibit h1 { font-size: 34px; }
+  .collection .exhibit header p { font-size: 13px; letter-spacing: .14em; }
+  .collection .poses button { padding: 5px 7px; font-size: 15px; }
+  .collection .exhibit-hint { display: none; }
+}
+
+/* Aufnahme: nur Studio und Modellname. */
+#stage.collection.recording { --sidebar: 0px; }
+.collection.recording aside, .collection.recording footer { display: none; }
+.collection.recording .exhibit { grid-column: 2; justify-content: flex-end; }
